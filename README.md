@@ -4,6 +4,26 @@ A full-stack web application that converts natural language prompts into validat
 
 ---
 
+## Project Demo
+
+[![AI-Powered Conversational Form Builder — Project Demo Preview](./demo/ai-form-builder-demo-preview.png)](./demo/ai-form-builder-demo.mp4)
+
+**What this walkthrough demonstrates:**
+- Split-pane conversational builder (`chat-pane`) and live form renderer (`form-renderer-pane`)
+- **Ambiguity detection**: underspecified requests (such as booking a meeting room) trigger targeted clarifying questions instead of guessing a schema
+- **Live form generation & `x-show-when` conditional logic**: toggling `Subscribe to newsletter?` reveals the `Email Frequency` dropdown in real time
+- **Multi-turn refinement & deep schema diffing**: follow-up edits increment the schema (`v1 → v2`), preserve existing fields, and display added (`+`), removed (`-`), and modified (`~`) changes via `deep-diff`
+- **Client-side validation & submission preview**: validating visible fields and inspecting the structured payload
+- **Export & inspection tools**: one-click JSON download, React component snippet copy, `curl` command copy, and expandable raw JSON Schema (Draft 7) viewer
+
+**Video files:**
+- **Browser-compatible MP4 (1.58 MB, H.264 / `yuv420p`, `1280×720`, 37s):** [demo/ai-form-builder-demo.mp4](./demo/ai-form-builder-demo.mp4)
+- **Original WebM recording (5.68 MB, VP9, `1280×720`, preserved):** [demo/ai-form-builder-demo.webm](./demo/ai-form-builder-demo.webm)
+
+> **Note:** This recording exercises the real built React frontend, Express backend, and AJV Draft 7 validation pipeline against a temporary local OpenAI-compatible mock endpoint during recording only (no cloud API key was embedded).
+
+---
+
 ## Architecture Overview
 
 ```mermaid
