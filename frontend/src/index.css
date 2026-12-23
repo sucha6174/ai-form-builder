@@ -508,6 +508,7 @@ pre {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .fb-card-header {
@@ -552,6 +553,10 @@ pre {
 }
 
 .fb-field-root legend {
+  display: none;
+}
+
+#root__description {
   display: none;
 }
 

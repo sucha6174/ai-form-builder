@@ -1,0 +1,59 @@
+# Render Blueprint for AI-Powered Conversational Form Builder
+# Free-tier notes:
+# - Render free Web Services sleep after inactivity (cold-start delay).
+# - Render free Key Value (Redis-compatible) is ephemeral and has a 25 MB cap.
+# Set LLM_API_KEY manually in the Render dashboard (sync: false keeps secrets out of Git).
+
+services:
+  - type: keyvalue
+    name: ai-form-builder-redis
+    plan: free
+    region: oregon
+    ipAllowList: []
+
+  - type: web
+    name: ai-form-builder-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_PORT
+        value: "8080"
+      - key: STORE_TYPE
+        value: redis
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: ai-form-builder-redis
+          property: connectionString
+      - key: LLM_PROVIDER
+        value: auto
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: ENABLE_MOCK_FAILURE
+        value: "true"
+
+  - type: web
+    name: ai-form-builder-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

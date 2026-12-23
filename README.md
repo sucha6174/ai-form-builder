@@ -356,3 +356,16 @@ npm run build
 - Structured logger automatically redacts sensitive fields (`apiKey`, `authorization`, `x-api-key`, `x-goog-api-key`, `password`, `token`, `secret`).
 - Backend applies `helmet` headers, explicit CORS origins, `100kb` payload limit, and rate limiting (`60 req/min/IP` on `/api/form`).
 - Schema validator rejects prototype-pollution keys and `javascript:` URI defaults; React auto-escapes all rendered text without `dangerouslySetInnerHTML`.
+
+---
+
+## Deployment Blueprints
+
+Ready-to-use deployment configurations are included:
+- **Render Blueprint** ([`render.yaml`](./render.yaml)): provisions a free-tier Redis-compatible Key Value instance, Dockerized backend web service (`GET /health` health check), and static Vite frontend. Set `LLM_API_KEY`, `CORS_ORIGIN`, and `VITE_API_URL` manually in the Render dashboard (`sync: false` keeps secrets out of Git).
+  - *Free-tier limitations:* Render free web services sleep after inactivity (cold-start latency), and free Key Value instances have a 25 MB memory cap without durability guarantees.
+- **Vercel Static Frontend** ([`frontend/vercel.json`](./frontend/vercel.json)): SPA fallback rewrite and security headers if hosting the frontend separately on Vercel (set `VITE_API_URL` to your deployed backend URL).
+
+## Demo Recording
+
+A recorded walkthrough (`1280×720`, VP9 `.webm`) of the built React frontend and Express backend is saved at [`demo/ai-form-builder-demo.webm`](./demo/ai-form-builder-demo.webm). It covers ambiguity detection, live generation with `x-show-when` conditional logic, multi-turn refinement with `deep-diff`, form validation/submission, export buttons, and raw Draft 7 JSON inspection. Because no cloud `LLM_API_KEY` was embedded in the recording environment, the walkthrough uses a local ephemeral OpenAI-compatible mock endpoint during recording only.
